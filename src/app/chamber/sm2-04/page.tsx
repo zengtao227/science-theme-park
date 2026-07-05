@@ -9,10 +9,15 @@ import { renderMixedText, KatexTextWrap } from "@/lib/latex-utils";
 import { useLanguage } from "@/lib/i18n";
 import { useQuestManager, Difficulty, Quest } from "@/hooks/useQuestManager";
 import ChamberLayout from "@/components/layout/ChamberLayout";
-import S204_SimilarityCanvas, { SimilarityVisual } from "@/components/chamber/sm2-04/SimilarityCanvas";
+import type { SimilarityVisual } from "@/components/chamber/sm2-04/SimilarityCanvas";
 import { buildQuestPrintSections } from "@/components/print/QuestPrintSections";
 import { createSM204FeedbackProvider } from "@/lib/sm2-04/provider";
 
+import dynamic from "next/dynamic";
+
+const S204_SimilarityCanvas = dynamic(() => import("@/components/chamber/sm2-04/SimilarityCanvas"), {
+    ssr: false,
+});
 type Stage = "SCALE_FACTOR" | "SIMILAR_TRIANGLES" | "MISSION";
 
 interface S204Quest extends Quest {

@@ -10,10 +10,14 @@ import { renderMixedText, KatexTextWrap } from "@/lib/latex-utils";
 import { useQuestManager, Difficulty } from "@/hooks/useQuestManager";
 import ChamberLayout from "@/components/layout/ChamberLayout";
 import S101_GeometryCanvas from "@/components/chamber/sm1-01/GeometryCanvas";
-import Cube3D from "@/components/chamber/sm1-01/Cube3D";
 import { createSM101FeedbackProvider } from "@/lib/sm1-01/provider";
 import type { S101Quest, SM101Stage as Stage } from "@/lib/sm1-01/types";
 
+import dynamic from "next/dynamic";
+
+const Cube3D = dynamic(() => import("@/components/chamber/sm1-01/Cube3D"), {
+    ssr: false,
+});
 const PRINT_DIFFICULTIES: Difficulty[] = ["BASIC", "CORE", "ADVANCED", "ELITE"];
 const PRINT_STAGES: Stage[] = ["AREAS", "VOLUMES", "COMPLEX"];
 

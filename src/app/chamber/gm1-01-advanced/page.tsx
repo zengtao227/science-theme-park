@@ -6,12 +6,16 @@ import { useEffect, useCallback, useMemo } from "react";
 import { useLanguage, useNamespace } from "@/lib/i18n";
 import { useQuestManager, Difficulty } from "@/hooks/useQuestManager";
 import ChamberLayout from "@/components/layout/ChamberLayout";
-import DerivativeVisualization from "@/components/chamber/gm1-01/DerivativeVisualization";
 import { renderMixedText } from "@/lib/latex-utils";
 import { buildQuestPrintSections, DEFAULT_PRINT_DIFFICULTIES } from "@/components/print/QuestPrintSections";
 import { createGM101AdvancedFeedbackProvider } from "@/lib/gm1-01-advanced/provider";
 import type { Challenge, G101AdvQuest } from "@/lib/gm1-01-advanced/types";
 
+import dynamic from "next/dynamic";
+
+const DerivativeVisualization = dynamic(() => import("@/components/chamber/gm1-01/DerivativeVisualization"), {
+    ssr: false,
+});
 const round2 = (v: number) => Math.round(v * 100) / 100;
 
 // Composite function problems - combining multiple rules

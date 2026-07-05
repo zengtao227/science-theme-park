@@ -6,7 +6,6 @@ import { useEffect, useCallback, useMemo } from "react";
 import { useLanguage, useNamespace } from "@/lib/i18n";
 import { useQuestManager, Difficulty } from "@/hooks/useQuestManager";
 import ChamberLayout from "@/components/layout/ChamberLayout";
-import VectorVisualization from "@/components/chamber/gm2-01/VectorVisualization";
 import {
   Stage,
   G201Quest,
@@ -22,6 +21,11 @@ import { createGM201FeedbackProvider } from "@/lib/gm2-01/provider";
 
 
 
+import dynamic from "next/dynamic";
+
+const VectorVisualization = dynamic(() => import("@/components/chamber/gm2-01/VectorVisualization"), {
+    ssr: false,
+});
 function buildStagePool(gm2_01_t: any, difficulty: Difficulty, stage: Stage): G201Quest[] {
   if (stage === "NAVIGATION") return generateNavigationQuests(gm2_01_t, difficulty);
   if (stage === "DOT") return generateDotQuests(gm2_01_t, difficulty);

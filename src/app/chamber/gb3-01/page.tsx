@@ -5,13 +5,17 @@ import { InlineMath } from "react-katex";
 import "katex/dist/katex.min.css";
 import { useLanguage } from "@/lib/i18n";
 import ChamberLayout from "@/components/layout/ChamberLayout";
-import DnaCanvas from "@/components/chamber/gb3-01/DnaCanvas";
 import { Difficulty, Quest, useQuestManager } from "@/hooks/useQuestManager";
 import { AnimatePresence, motion } from "framer-motion";
 import { renderMixedText, KatexTextWrap } from "@/lib/latex-utils";
 import { buildQuestPrintSections, DEFAULT_PRINT_DIFFICULTIES } from "@/components/print/QuestPrintSections";
 import { createGB301FeedbackProvider } from "@/lib/gb3-01/provider";
 
+import dynamic from "next/dynamic";
+
+const DnaCanvas = dynamic(() => import("@/components/chamber/gb3-01/DnaCanvas"), {
+    ssr: false,
+});
 type Stage = "PAIRING" | "BONDS" | "SEQUENCE";
 
 interface GB301Quest extends Quest {

@@ -8,7 +8,6 @@ import { useEffect, useState, useCallback, useMemo } from "react";
 import { useLanguage, useNamespace } from "@/lib/i18n";
 import { useQuestManager, Difficulty, Quest } from "@/hooks/useQuestManager";
 import ChamberLayout from "@/components/layout/ChamberLayout";
-import S202PythagorasCanvas from "@/components/chamber/sm2-02/PythagorasCanvas";
 import PythagorasSimple2D from "@/components/chamber/sm2-02/PythagorasSimple2D";
 import PythagorasAreaProof from "@/components/chamber/sm2-02/PythagorasAreaProof";
 import RadicalSlotInput, { Radical } from "@/components/chamber/sm2-02/RadicalInput";
@@ -17,6 +16,11 @@ import { formatRadicalLatex, simplifyRadical, toRadical } from "@/lib/math";
 import { buildQuestPrintSections, DEFAULT_PRINT_DIFFICULTIES } from "@/components/print/QuestPrintSections";
 import { createSM202FeedbackProvider } from "@/lib/sm2-02/provider";
 
+import dynamic from "next/dynamic";
+
+const S202PythagorasCanvas = dynamic(() => import("@/components/chamber/sm2-02/PythagorasCanvas"), {
+    ssr: false,
+});
 type Stage =
   | "EXPLORER"
   | "SOLVE_HYP" | "SOLVE_LEG" | "CHECK_RIGHT"

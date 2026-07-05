@@ -8,7 +8,6 @@ import { renderMixedText, KatexTextWrap } from "@/lib/latex-utils";
 import { useLanguage } from "@/lib/i18n";
 import { Difficulty, useQuestManager } from "@/hooks/useQuestManager";
 import ChamberLayout from "@/components/layout/ChamberLayout";
-import P308OpticsCanvas from "@/components/chamber/sp3-08/OpticsCanvas";
 import { buildQuestPrintSections, DEFAULT_PRINT_DIFFICULTIES } from "@/components/print/QuestPrintSections";
 import { createSP308FeedbackProvider } from "@/lib/sp3-08/provider";
 import {
@@ -18,6 +17,11 @@ import {
   generateRefractionQuests,
   generateLensQuests,
 } from "@/lib/sp3-08/quests";
+import dynamic from "next/dynamic";
+
+const P308OpticsCanvas = dynamic(() => import("@/components/chamber/sp3-08/OpticsCanvas"), {
+    ssr: false,
+});
 
 
 

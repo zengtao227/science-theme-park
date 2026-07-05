@@ -5,13 +5,17 @@ import { InlineMath } from "react-katex";
 import "katex/dist/katex.min.css";
 import { useLanguage } from "@/lib/i18n";
 import ChamberLayout from "@/components/layout/ChamberLayout";
-import MetabolicCell from "@/components/chamber/sb1-01/MetabolicCell";
 import { Difficulty, Quest, useQuestManager } from "@/hooks/useQuestManager";
 import { AnimatePresence, motion } from "framer-motion";
 import { renderMixedText, KatexTextWrap } from "@/lib/latex-utils";
 import { buildQuestPrintSections, DEFAULT_PRINT_DIFFICULTIES } from "@/components/print/QuestPrintSections";
 import { createSB101MetabolicFeedbackProvider } from "@/lib/sb1-01-metabolic/provider";
 
+import dynamic from "next/dynamic";
+
+const MetabolicCell = dynamic(() => import("@/components/chamber/sb1-01/MetabolicCell"), {
+    ssr: false,
+});
 type Stage = "OSMOSIS" | "RESPIRATION" | "HOMEOSTASIS";
 
 interface MetabolicQuest extends Quest {

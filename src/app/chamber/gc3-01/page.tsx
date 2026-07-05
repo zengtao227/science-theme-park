@@ -5,7 +5,6 @@ import { InlineMath } from "react-katex";
 import "katex/dist/katex.min.css";
 import { useLanguage } from "@/lib/i18n";
 import ChamberLayout from "@/components/layout/ChamberLayout";
-import EquilibriumCanvas from "@/components/chamber/gc3-01/EquilibriumCanvas";
 import { Difficulty, useQuestManager } from "@/hooks/useQuestManager";
 import { motion, AnimatePresence } from "framer-motion";
 import { renderMixedText } from "@/lib/latex-utils";
@@ -17,6 +16,11 @@ import {
 import { buildQuestPrintSections, DEFAULT_PRINT_DIFFICULTIES } from "@/components/print/QuestPrintSections";
 import { createGC301FeedbackProvider } from "@/lib/gc3-01/provider";
 
+import dynamic from "next/dynamic";
+
+const EquilibriumCanvas = dynamic(() => import("@/components/chamber/gc3-01/EquilibriumCanvas"), {
+    ssr: false,
+});
 export default function GC301Page() {
   const { t } = useLanguage();
   const feedbackContentProvider = useMemo(() => createGC301FeedbackProvider(t), [t]);

@@ -7,10 +7,15 @@ import { useLanguage } from "@/lib/i18n";
 import { renderMixedText, KatexTextWrap } from "@/lib/latex-utils";
 import { useQuestManager, Difficulty, Quest } from "@/hooks/useQuestManager";
 import ChamberLayout from "@/components/layout/ChamberLayout";
-import AlchemistCanvas, { type SystemsVisual } from "@/components/chamber/sm2-06/AlchemistCanvas";
+import type { SystemsVisual } from "@/components/chamber/sm2-06/AlchemistCanvas";
 import { buildQuestPrintSections, DEFAULT_PRINT_DIFFICULTIES } from "@/components/print/QuestPrintSections";
 import { createSM206FeedbackProvider } from "@/lib/sm2-06/provider";
 
+import dynamic from "next/dynamic";
+
+const AlchemistCanvas = dynamic(() => import("@/components/chamber/sm2-06/AlchemistCanvas"), {
+    ssr: false,
+});
 type Stage = "SUBSTITUTION" | "ELIMINATION" | "MISSION";
 
 interface S206Quest extends Quest {

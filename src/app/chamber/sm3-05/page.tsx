@@ -5,12 +5,16 @@ import { InlineMath } from "react-katex";
 import "katex/dist/katex.min.css";
 import { useLanguage } from "@/lib/i18n";
 import ChamberLayout from "@/components/layout/ChamberLayout";
-import GeometryVisualization from "@/components/chamber/sm3-05/GeometryVisualization";
 import { Difficulty, Quest, useQuestManager } from "@/hooks/useQuestManager";
 import { renderMixedText, KatexTextWrap } from "@/lib/latex-utils";
 import { buildQuestPrintSections, DEFAULT_PRINT_DIFFICULTIES } from "@/components/print/QuestPrintSections";
 import { createSM305FeedbackProvider } from "@/lib/sm3-05/provider";
 
+import dynamic from "next/dynamic";
+
+const GeometryVisualization = dynamic(() => import("@/components/chamber/sm3-05/GeometryVisualization"), {
+    ssr: false,
+});
 type Stage = "BASEL_ARCH" | "CROSS_SECTIONS" | "CURVED_SOLIDS";
 
 interface SM305Quest extends Quest {

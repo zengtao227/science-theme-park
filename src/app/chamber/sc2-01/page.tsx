@@ -5,13 +5,17 @@ import { BlockMath, InlineMath } from "react-katex";
 import "katex/dist/katex.min.css";
 import { useLanguage } from "@/lib/i18n";
 import ChamberLayout from "@/components/layout/ChamberLayout";
-import KineticsCanvas from "@/components/chamber/sc2-01/KineticsCanvas";
 import { Difficulty, useQuestManager } from "@/hooks/useQuestManager";
 import { buildQuestPrintSections, DEFAULT_PRINT_DIFFICULTIES } from "@/components/print/QuestPrintSections";
 import { createSC201FeedbackProvider } from "@/lib/sc2-01/provider";
 import type { SC201Quest as KineticsQuest, SC201Stage as Stage } from "@/lib/sc2-01/types";
 
 
+import dynamic from "next/dynamic";
+
+const KineticsCanvas = dynamic(() => import("@/components/chamber/sc2-01/KineticsCanvas"), {
+    ssr: false,
+});
 export default function SC201Page() {
   const { t } = useLanguage();
   const sc2_01_t = t("sc2_01");

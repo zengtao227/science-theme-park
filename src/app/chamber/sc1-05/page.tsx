@@ -7,12 +7,16 @@ import { InlineMath } from "react-katex";
 import ChamberLayout from "@/components/layout/ChamberLayout";
 import "katex/dist/katex.min.css";
 import { motion } from "framer-motion";
-import BondingVisualization3D from "@/components/chamber/sc1-05/BondingVisualization3D";
 import { Difficulty, useQuestManager } from "@/hooks/useQuestManager";
 import { buildQuestPrintSections, DEFAULT_PRINT_DIFFICULTIES } from "@/components/print/QuestPrintSections";
 import { createSC105FeedbackProvider } from "@/lib/sc1-05/provider";
 import type { BondQuest, Stage } from "@/lib/sc1-05/types";
 
+import dynamic from "next/dynamic";
+
+const BondingVisualization3D = dynamic(() => import("@/components/chamber/sc1-05/BondingVisualization3D"), {
+    ssr: false,
+});
 export default function SC105Page() {
     const { t } = useLanguage();
   const feedbackContentProvider = useMemo(() => createSC105FeedbackProvider(t), [t]);

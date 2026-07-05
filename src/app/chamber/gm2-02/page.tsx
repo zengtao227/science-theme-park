@@ -6,12 +6,16 @@ import { useEffect, useMemo, useCallback } from "react";
 import { useLanguage } from "@/lib/i18n";
 import { Difficulty, useQuestManager } from "@/hooks/useQuestManager";
 import ChamberLayout from "@/components/layout/ChamberLayout";
-import GeometryVisualization from "@/components/chamber/GeometryVisualization";
 import { GM202Quest, Stage } from "@/lib/gm2-02-types";
 import { buildStagePool } from "@/lib/gm2-02-quest-builder";
 import { renderMixedText } from "@/lib/latex-utils";
 import { buildQuestPrintSections, DEFAULT_PRINT_DIFFICULTIES } from "@/components/print/QuestPrintSections";
 import { createGM202FeedbackProvider } from "@/lib/gm2-02-provider";
+import dynamic from "next/dynamic";
+
+const GeometryVisualization = dynamic(() => import("@/components/chamber/GeometryVisualization"), {
+    ssr: false,
+});
 
 export default function GM202Page() {
   const { t } = useLanguage();

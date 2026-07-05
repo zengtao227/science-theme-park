@@ -4,7 +4,6 @@ import { useCallback, useMemo } from "react";
 import { useLanguage } from "@/lib/i18n";
 import { useQuestManager } from "@/hooks/useQuestManager";
 import ChamberLayout from "@/components/layout/ChamberLayout";
-import PhysicsPlayground3D from "@/components/chamber/sp1-01/PhysicsPlayground3D";
 import { buildSP101Pool } from "@/lib/sp1-01-adapter";
 import { Difficulty } from "@/hooks/useQuestManager";
 import { Stage } from "@/lib/sp1-01/domain/types";
@@ -15,6 +14,11 @@ import { buildQuestPrintSections, DEFAULT_PRINT_DIFFICULTIES } from "@/component
 import { createSP101FeedbackProvider } from "@/lib/sp1-01/provider";
 import type { SP101AdaptedQuest } from "@/lib/sp1-01/types";
 
+import dynamic from "next/dynamic";
+
+const PhysicsPlayground3D = dynamic(() => import("@/components/chamber/sp1-01/PhysicsPlayground3D"), {
+    ssr: false,
+});
 export default function SP101_ForcesBasics() {
   const { t } = useLanguage();
   const feedbackContentProvider = useMemo(() => createSP101FeedbackProvider(t), [t]);

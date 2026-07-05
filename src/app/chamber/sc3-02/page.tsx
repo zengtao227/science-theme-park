@@ -5,7 +5,6 @@ import { InlineMath } from "react-katex";
 import "katex/dist/katex.min.css";
 import { useLanguage } from "@/lib/i18n";
 import ChamberLayout from "@/components/layout/ChamberLayout";
-import OrganicMoleculeCanvas from "@/components/chamber/sc3-02/OrganicMoleculeCanvas";
 import { Difficulty, useQuestManager } from "@/hooks/useQuestManager";
 import { buildQuestPrintSections, DEFAULT_PRINT_DIFFICULTIES } from "@/components/print/QuestPrintSections";
 import { createSC302FeedbackProvider } from "@/lib/sc3-02/provider";
@@ -13,6 +12,11 @@ import type { SC302Quest, Stage } from "@/lib/sc3-02/types";
 import { AnimatePresence, motion } from "framer-motion";
 import { renderMixedText, KatexTextWrap } from "@/lib/latex-utils";
 
+import dynamic from "next/dynamic";
+
+const OrganicMoleculeCanvas = dynamic(() => import("@/components/chamber/sc3-02/OrganicMoleculeCanvas"), {
+    ssr: false,
+});
 export default function SC302Page() {
     const { t } = useLanguage();
   const feedbackContentProvider = useMemo(() => createSC302FeedbackProvider(t), [t]);

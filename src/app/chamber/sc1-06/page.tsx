@@ -21,13 +21,17 @@ import { ReactionTypeSelector } from '@/components/sc1-06/ReactionTypeSelector';
 import { SC106Quest, Stage } from '@/lib/sc1-06-types';
 import { buildStagePool } from '@/lib/sc1-06-quest-builder';
 import { ChemicalFormula } from '@/lib/sc1-06-latex';
-import ChemicalReaction3D from '@/components/sc1-06/ChemicalReaction3D';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Activity, Beaker, Zap, Info } from 'lucide-react';
 import { clsx } from 'clsx';
 import { buildQuestPrintSections, DEFAULT_PRINT_DIFFICULTIES } from "@/components/print/QuestPrintSections";
 import { createSC106FeedbackProvider } from "@/lib/sc1-06-provider";
 
+import dynamic from "next/dynamic";
+
+const ChemicalReaction3D = dynamic(() => import("@/components/sc1-06/ChemicalReaction3D"), {
+    ssr: false,
+});
 export default function SC106Page() {
   const completeStage = useAppStore((s) => s.completeStage);
   const { t } = useLanguage();

@@ -6,7 +6,6 @@ import { useEffect, useMemo } from "react";
 import { useLanguage } from "@/lib/i18n";
 import { useQuestManager, Difficulty } from "@/hooks/useQuestManager";
 import ChamberLayout from "@/components/layout/ChamberLayout";
-import LogarithmicCanvas from "@/components/chamber/sm3-04/LogarithmicCanvas";
 import {
     S304Quest,
     Stage,
@@ -18,6 +17,11 @@ import { createSM304FeedbackProvider } from "@/lib/sm3-04/provider";
 import { renderMixedText, KatexTextWrap } from "@/lib/latex-utils";
 import { buildQuestPrintSections, DEFAULT_PRINT_DIFFICULTIES } from "@/components/print/QuestPrintSections";
 
+import dynamic from "next/dynamic";
+
+const LogarithmicCanvas = dynamic(() => import("@/components/chamber/sm3-04/LogarithmicCanvas"), {
+    ssr: false,
+});
 function buildStagePool(t: ReturnType<typeof useLanguage>["t"], difficulty: Difficulty, stage: Stage): S304Quest[] {
     if (stage === "PH") return generatePhQuests(t, difficulty);
     if (stage === "DECIBEL") return generateDecibelQuests(t, difficulty);

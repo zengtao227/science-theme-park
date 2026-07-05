@@ -5,13 +5,17 @@ import { InlineMath } from "react-katex";
 import "katex/dist/katex.min.css";
 import { useLanguage } from "@/lib/i18n";
 import ChamberLayout from "@/components/layout/ChamberLayout";
-import CellCanvas from "@/components/chamber/sb1-01/CellCanvas";
 import { Difficulty, Quest, useQuestManager } from "@/hooks/useQuestManager";
 import { AnimatePresence, motion } from "framer-motion";
 import { renderMixedText, KatexTextWrap } from "@/lib/latex-utils";
 import { buildQuestPrintSections, DEFAULT_PRINT_DIFFICULTIES } from "@/components/print/QuestPrintSections";
 import { createSB101FeedbackProvider } from "@/lib/sb1-01/provider";
 
+import dynamic from "next/dynamic";
+
+const CellCanvas = dynamic(() => import("@/components/chamber/sb1-01/CellCanvas"), {
+    ssr: false,
+});
 type Stage = "IDENTIFICATION" | "FUNCTION" | "ORGANELLES";
 
 interface SB101Quest extends Quest {

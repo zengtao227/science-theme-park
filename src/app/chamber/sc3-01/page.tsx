@@ -5,7 +5,6 @@ import { InlineMath } from "react-katex";
 import "katex/dist/katex.min.css";
 import { useLanguage } from "@/lib/i18n";
 import ChamberLayout from "@/components/layout/ChamberLayout";
-import MoleculeCanvas from "@/components/chamber/sc3-01/MoleculeCanvas";
 import { Difficulty, useQuestManager } from "@/hooks/useQuestManager";
 import { buildQuestPrintSections, DEFAULT_PRINT_DIFFICULTIES } from "@/components/print/QuestPrintSections";
 import { createSC301FeedbackProvider } from "@/lib/sc3-01/provider";
@@ -13,6 +12,11 @@ import type { SC301Quest, Stage } from "@/lib/sc3-01/types";
 import { AnimatePresence, motion } from "framer-motion";
 import { renderMixedText } from "@/lib/latex-utils";
 
+import dynamic from "next/dynamic";
+
+const MoleculeCanvas = dynamic(() => import("@/components/chamber/sc3-01/MoleculeCanvas"), {
+    ssr: false,
+});
 export default function SC301Page() {
   const { t } = useLanguage();
   const feedbackContentProvider = useMemo(() => createSC301FeedbackProvider(t), [t]);

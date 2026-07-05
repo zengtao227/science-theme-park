@@ -5,7 +5,6 @@ import { InlineMath } from "react-katex";
 import "katex/dist/katex.min.css";
 import { useLanguage } from "@/lib/i18n";
 import ChamberLayout from "@/components/layout/ChamberLayout";
-import BeakerCanvas from "@/components/chamber/sc2-04/BeakerCanvas";
 import { Difficulty, useQuestManager } from "@/hooks/useQuestManager";
 import { buildQuestPrintSections, DEFAULT_PRINT_DIFFICULTIES } from "@/components/print/QuestPrintSections";
 import { createSC204FeedbackProvider } from "@/lib/sc2-04/provider";
@@ -17,6 +16,11 @@ import {
 } from "@/lib/sc2-04/quests";
 import { renderMixedText, KatexTextWrap } from "@/lib/latex-utils";
 
+import dynamic from "next/dynamic";
+
+const BeakerCanvas = dynamic(() => import("@/components/chamber/sc2-04/BeakerCanvas"), {
+    ssr: false,
+});
 // Solubility curve data (g/100mL water)
 function getSolubility(temperature: number): number {
   const a = 13.3;

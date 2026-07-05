@@ -6,12 +6,16 @@ import "katex/dist/katex.min.css";
 import { useLanguage } from "@/lib/i18n";
 import { renderMixedText, KatexTextWrap } from "@/lib/latex-utils";
 import ChamberLayout from "@/components/layout/ChamberLayout";
-import AtomBuilder from "@/components/chamber/sc1-04/AtomBuilder";
 import { Difficulty, useQuestManager } from "@/hooks/useQuestManager";
 import { buildQuestPrintSections, DEFAULT_PRINT_DIFFICULTIES } from "@/components/print/QuestPrintSections";
 import { createSC104FeedbackProvider } from "@/lib/sc1-04/provider";
 import type { PeriodicQuest, Stage } from "@/lib/sc1-04/types";
 
+import dynamic from "next/dynamic";
+
+const AtomBuilder = dynamic(() => import("@/components/chamber/sc1-04/AtomBuilder"), {
+    ssr: false,
+});
 const elements = [
   { symbol: "H", name: "Hydrogen", protons: 1, neutrons: 0, electrons: 1, group: 1, period: 1 },
   { symbol: "He", name: "Helium", protons: 2, neutrons: 2, electrons: 2, group: 18, period: 1 },

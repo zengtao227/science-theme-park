@@ -6,12 +6,16 @@ import "katex/dist/katex.min.css";
 import { useLanguage } from "@/lib/i18n";
 import { renderMixedText, KatexTextWrap } from "@/lib/latex-utils";
 import ChamberLayout from "@/components/layout/ChamberLayout";
-import ColliderCanvas from "@/components/chamber/gp1-03/ColliderCanvas";
 import { Difficulty, useQuestManager } from "@/hooks/useQuestManager";
 import { buildQuestPrintSections, DEFAULT_PRINT_DIFFICULTIES } from "@/components/print/QuestPrintSections";
 import { createGP103FeedbackProvider } from "@/lib/gp1-03/provider";
 import type { ColliderQuest, Stage } from "@/lib/gp1-03/types";
 
+import dynamic from "next/dynamic";
+
+const ColliderCanvas = dynamic(() => import("@/components/chamber/gp1-03/ColliderCanvas"), {
+    ssr: false,
+});
 export default function P103Page() {
   const { t } = useLanguage();
   const feedbackContentProvider = useMemo(() => createGP103FeedbackProvider(t), [t]);

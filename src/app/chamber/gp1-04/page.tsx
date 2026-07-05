@@ -6,13 +6,17 @@ import "katex/dist/katex.min.css";
 import { useLanguage } from "@/lib/i18n";
 import { renderMixedText, KatexTextWrap } from "@/lib/latex-utils";
 import ChamberLayout from "@/components/layout/ChamberLayout";
-import TunnellingCanvas from "@/components/chamber/gp1-04/TunnellingCanvas";
 import { calculateTransmissionCoefficient } from "@/lib/physics";
 import { Difficulty, useQuestManager } from "@/hooks/useQuestManager";
 import { buildQuestPrintSections, DEFAULT_PRINT_DIFFICULTIES } from "@/components/print/QuestPrintSections";
 import { createGP104FeedbackProvider } from "@/lib/gp1-04/provider";
 import type { Stage, TunnelQuest } from "@/lib/gp1-04/types";
 
+import dynamic from "next/dynamic";
+
+const TunnellingCanvas = dynamic(() => import("@/components/chamber/gp1-04/TunnellingCanvas"), {
+    ssr: false,
+});
 export default function P104Page() {
   const { t } = useLanguage();
   const feedbackContentProvider = useMemo(() => createGP104FeedbackProvider(t), [t]);

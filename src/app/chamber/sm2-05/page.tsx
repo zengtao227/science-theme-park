@@ -7,10 +7,15 @@ import { useLanguage } from "@/lib/i18n";
 import { renderMixedText, KatexTextWrap } from "@/lib/latex-utils";
 import { useQuestManager, Difficulty, Quest } from "@/hooks/useQuestManager";
 import ChamberLayout from "@/components/layout/ChamberLayout";
-import S205_PowerCanvas, { type PowerVisual } from "@/components/chamber/sm2-05/PowerCanvas";
+import type { PowerVisual } from "@/components/chamber/sm2-05/PowerCanvas";
 import { buildQuestPrintSections, DEFAULT_PRINT_DIFFICULTIES } from "@/components/print/QuestPrintSections";
 import { createSM205FeedbackProvider } from "@/lib/sm2-05/provider";
 
+import dynamic from "next/dynamic";
+
+const S205_PowerCanvas = dynamic(() => import("@/components/chamber/sm2-05/PowerCanvas"), {
+    ssr: false,
+});
 type Stage = "RULES" | "NEGATIVE" | "SCIENTIFIC";
 
 interface S205Quest extends Quest {

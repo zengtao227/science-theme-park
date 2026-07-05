@@ -5,7 +5,6 @@ import { InlineMath } from "react-katex";
 import "katex/dist/katex.min.css";
 import { useLanguage } from "@/lib/i18n";
 import ChamberLayout from "@/components/layout/ChamberLayout";
-import FerryCanvas from "@/components/chamber/sp3-07/FerryCanvas";
 import { Difficulty, useQuestManager } from "@/hooks/useQuestManager";
 import { buildQuestPrintSections, DEFAULT_PRINT_DIFFICULTIES } from "@/components/print/QuestPrintSections";
 import { createSP307FeedbackProvider } from "@/lib/sp3-07/provider";
@@ -13,6 +12,11 @@ import type { Stage, SP307Quest } from "@/lib/sp3-07/types";
 import { AnimatePresence, motion } from "framer-motion";
 import { renderMixedText, KatexTextWrap } from "@/lib/latex-utils";
 
+import dynamic from "next/dynamic";
+
+const FerryCanvas = dynamic(() => import("@/components/chamber/sp3-07/FerryCanvas"), {
+    ssr: false,
+});
 export default function SP307Page() {
     const { t } = useLanguage();
   const feedbackContentProvider = useMemo(() => createSP307FeedbackProvider(t), [t]);
