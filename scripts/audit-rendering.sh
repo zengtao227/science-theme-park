@@ -1,4 +1,13 @@
 #!/bin/bash
+# 审计 3/5/E1/E2/8/9 依赖 ripgrep；缺失时这些检查会静默假通过，
+# 所以必须硬报错而不是继续跑。
+if ! command -v rg >/dev/null 2>&1; then
+  echo "ERROR: ripgrep (rg) is required but not installed." >&2
+  echo "  macOS:  brew install ripgrep" >&2
+  echo "  Linux:  apt-get install ripgrep / dnf install ripgrep" >&2
+  exit 1
+fi
+
 echo "=== 审计 1：promptLatex 未走 renderMixedText ==="
 # 豁免：sc2-01 使用 BlockMath 渲染纯公式 promptLatex
 find src/app/chamber -name "page.tsx" | while read -r f; do

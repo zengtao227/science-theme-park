@@ -6,6 +6,7 @@
  * Last updated: 2026-02-15
  */
 
+import { useCallback, useMemo } from "react";
 import { useAppStore } from "@/lib/store";
 
 // Import EN translations
@@ -95,7 +96,9 @@ export const translations: Record<string, any> = {
 export function useLanguage() {
   const currentLanguage = useAppStore((s) => s.currentLanguage);
   const setLanguage = useAppStore((s) => s.setLanguage);
-  const t = (path: string, params?: Record<string, string | number>): any => {
+  // useCallback: 全库有 200+ 处 useMemo/useCallback 以 [t] 为依赖，
+  // t 若每次 render 重建，这些 memo 全部失效。
+  const t = useCallback((path: string, params?: Record<string, string | number>): any => {
     const segments = path.split(".");
 
     // SSR 安全: 确保 currentLanguage 有效，默认使用 EN
@@ -130,7 +133,7 @@ export function useLanguage() {
       return val;
     }
     return node ?? path;
-  };
+  }, [currentLanguage]);
 
   return { t, currentLanguage, setLanguage };
 }
@@ -141,8 +144,12 @@ export function useLanguage() {
  */
 export function useNamespace(namespace: string): Record<string, any> {
   const currentLanguage = useAppStore((s) => s.currentLanguage);
-  const safeLang = (currentLanguage && currentLanguage in translations) ? currentLanguage : "EN";
-  return ((translations[safeLang] as Record<string, any>)[namespace]) ?? {};
+  // useMemo: namespace 缺失时 `?? {}` 每次 render 返回新对象，
+  // 会导致以返回值为依赖的下游 memo 失效。
+  return useMemo(() => {
+    const safeLang = (currentLanguage && currentLanguage in translations) ? currentLanguage : "EN";
+    return ((translations[safeLang] as Record<string, any>)[namespace]) ?? {};
+  }, [currentLanguage, namespace]);
 }
 
 /**

@@ -1,3 +1,4 @@
+import { useCallback } from 'react';
 import { enCommon } from './en/common';
 import { cnCommon } from './cn/common';
 import { deCommon } from './de/common';
@@ -13,7 +14,9 @@ export function useHomeLanguage() {
   const currentLanguage = useAppStore((s) => s.currentLanguage);
   const setLanguage = useAppStore((s) => s.setLanguage);
 
-  const t = (path: string, params?: Record<string, string | number>): any => {
+  // useCallback: 与 i18n/index.ts 的 useLanguage 保持同一模式，
+  // 避免依赖 t 的下游 memo 每次 render 失效。
+  const t = useCallback((path: string, params?: Record<string, string | number>): any => {
     const segments = path.split('.');
     const safeLang =
       currentLanguage && currentLanguage in homeTranslations
@@ -33,7 +36,7 @@ export function useHomeLanguage() {
       }, node);
     }
     return node ?? path;
-  };
+  }, [currentLanguage]);
 
   return { t, currentLanguage, setLanguage };
 }

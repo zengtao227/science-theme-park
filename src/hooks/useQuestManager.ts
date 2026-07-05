@@ -160,12 +160,12 @@ export function useQuestManager<T extends Quest, S extends string>({
             clearInputs();
             setNonce((v) => v - 1);
         }
-    }, [clearInputs, nonce]);
+    }, [clearInputs, nonce, setNonce]);
 
     const next = useCallback(() => {
         clearInputs();
         setNonce((v) => v + 1);
-    }, [clearInputs]);
+    }, [clearInputs, setNonce]);
 
     const canPrevious = nonce > 0;
     const canNext = pool.length > 0 && nonce < pool.length - 1;

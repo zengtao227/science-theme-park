@@ -77,6 +77,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     "src/scripts/**",
     "*.js",
+    // 一次性迁移/修复脚本（require 风格，已执行完毕，只作历史留档）
+    "scripts/**/*.js",
   ]),
 ]);
 
