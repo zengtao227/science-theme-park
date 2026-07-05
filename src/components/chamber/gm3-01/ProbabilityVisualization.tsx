@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import { useAppStore } from "@/lib/store";
-import { translations } from "@/lib/i18n";
+import { translations } from "@/lib/i18n/math";
 import { InlineMath } from "react-katex";
 import "katex/dist/katex.min.css";
 

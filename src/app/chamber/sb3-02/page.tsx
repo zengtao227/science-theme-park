@@ -13,7 +13,7 @@ import { Language } from '@/lib/sb3-02/types';
 import { stages, allQuests } from '@/lib/sb3-02/content/quest-data';
 import { baselScenarios } from '@/lib/sb3-02/content/basel-scenarios';
 import { Difficulty } from '@/hooks/useQuestManager';
-import { useLanguage } from '@/lib/i18n';
+import { useLanguage } from '@/lib/i18n/biology';
 import type { PrintSection } from '@/components/print/QuestPrintSections';
 import {
   loadProgress,

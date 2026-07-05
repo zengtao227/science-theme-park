@@ -3,7 +3,7 @@
 import { useMemo } from "react";
 import { InlineMath, BlockMath } from "react-katex";
 import "katex/dist/katex.min.css";
-import { translations, Language } from "@/lib/i18n";
+import { translations, Language } from "@/lib/i18n/math";
 
 interface ComplexQuest {
   z1?: { re: number; im: number };

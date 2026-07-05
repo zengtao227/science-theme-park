@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import { motion } from "framer-motion";
-import { useLanguage } from "@/lib/i18n";
+import { useLanguage } from "@/lib/i18n/math";
 import { normalizePlainMathNotation } from "@/lib/latex-utils";
 
 interface SequenceVisualizationProps {

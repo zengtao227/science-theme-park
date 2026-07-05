@@ -5,6 +5,10 @@
  */
 
 export const enCommon = {
+    quest: {
+        link_stable: "LINK_STABLE",
+        prereq_required: "PREREQUISITE_REQUIRED"
+    },
     common: {
         history_title: "Experiment History",
         history_toggle: "History",

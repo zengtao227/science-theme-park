@@ -5,7 +5,7 @@ import "katex/dist/katex.min.css";
 import { useCallback, useEffect, useMemo } from "react";
 import { renderMixedText, KatexTextWrap } from "@/lib/latex-utils";
 
-import { useLanguage } from "@/lib/i18n";
+import { useLanguage } from "@/lib/i18n/physics";
 import { Difficulty, useQuestManager } from "@/hooks/useQuestManager";
 import ChamberLayout from "@/components/layout/ChamberLayout";
 import { buildQuestPrintSections, DEFAULT_PRINT_DIFFICULTIES } from "@/components/print/QuestPrintSections";

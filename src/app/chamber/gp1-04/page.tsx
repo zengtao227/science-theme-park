@@ -3,7 +3,7 @@
 import { useState, useCallback, useEffect, useMemo } from "react";
 import { InlineMath } from "react-katex";
 import "katex/dist/katex.min.css";
-import { useLanguage } from "@/lib/i18n";
+import { useLanguage } from "@/lib/i18n/physics";
 import { renderMixedText, KatexTextWrap } from "@/lib/latex-utils";
 import ChamberLayout from "@/components/layout/ChamberLayout";
 import { calculateTransmissionCoefficient } from "@/lib/physics";

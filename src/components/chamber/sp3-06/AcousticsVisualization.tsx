@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import { useLanguage } from "@/lib/i18n";
+import { useLanguage } from "@/lib/i18n/physics";
 
 type Stage = "SOUND_WAVES" | "FREQUENCY_PITCH" | "LOUDNESS_INTENSITY";
 

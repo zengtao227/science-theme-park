@@ -15,7 +15,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { useLanguage } from '@/lib/i18n';
+import { useLanguage } from '@/lib/i18n/chemistry';
 
 interface CalorimeterViewProps {
   mass: number; // grams

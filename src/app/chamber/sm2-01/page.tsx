@@ -4,7 +4,7 @@ import { InlineMath } from "react-katex";
 import "katex/dist/katex.min.css";
 import { useState, useMemo, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useLanguage, useNamespace } from "@/lib/i18n";
+import { useLanguage, useNamespace } from "@/lib/i18n/math";
 import { useQuestManager, Difficulty, Quest } from "@/hooks/useQuestManager";
 import ChamberLayout from "@/components/layout/ChamberLayout";
 import BinomialSquare2D from "@/components/chamber/sm2-01/BinomialSquare2D";

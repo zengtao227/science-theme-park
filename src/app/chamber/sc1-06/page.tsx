@@ -13,7 +13,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useAppStore } from '@/lib/store';
-import { useLanguage } from '@/lib/i18n';
+import { useLanguage } from '@/lib/i18n/chemistry';
 import { useQuestManager, Difficulty } from '@/hooks/useQuestManager';
 import ChamberLayout from '@/components/layout/ChamberLayout';
 import { EquationBalancer } from '@/components/sc1-06/EquationBalancer';

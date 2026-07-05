@@ -3,7 +3,7 @@
 import { InlineMath } from "react-katex";
 import "katex/dist/katex.min.css";
 import { useEffect, useMemo, useCallback } from "react";
-import { useLanguage } from "@/lib/i18n";
+import { useLanguage } from "@/lib/i18n/math";
 import { Difficulty, useQuestManager } from "@/hooks/useQuestManager";
 import ChamberLayout from "@/components/layout/ChamberLayout";
 import { GM202Quest, Stage } from "@/lib/gm2-02-types";

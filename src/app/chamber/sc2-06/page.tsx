@@ -2,7 +2,7 @@
 
 import { useEffect, useCallback, useMemo } from "react";
 import "katex/dist/katex.min.css";
-import { useLanguage } from "@/lib/i18n";
+import { useLanguage } from "@/lib/i18n/chemistry";
 import ChamberLayout from "@/components/layout/ChamberLayout";
 import RedoxVisualization from "@/components/chamber/sc2-06/RedoxVisualization";
 import { Difficulty, useQuestManager } from "@/hooks/useQuestManager";

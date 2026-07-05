@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useLanguage } from "@/lib/i18n";
+import { useLanguage } from "@/lib/i18n/math";
 import "katex/dist/katex.min.css";
 
 interface LaserCanvasProps {

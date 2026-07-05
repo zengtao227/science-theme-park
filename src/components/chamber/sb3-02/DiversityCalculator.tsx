@@ -6,7 +6,7 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import { useLanguage } from '@/lib/i18n';
+import { useLanguage } from '@/lib/i18n/biology';
 import { Language, SpeciesEntry, DiversityMetrics } from '@/lib/sb3-02/types';
 import { LaTeXRenderer } from './LaTeXRenderer';
 

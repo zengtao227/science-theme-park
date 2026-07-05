@@ -5,6 +5,10 @@
  */
 
 export const deCommon = {
+    quest: {
+        link_stable: "VERBINDUNG_STABIL",
+        prereq_required: "VORAUSSETZUNG_ERFORDERLICH"
+    },
     common: {
         history_title: "Experimentverlauf",
         history_toggle: "Verlauf",

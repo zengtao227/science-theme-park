@@ -2,7 +2,7 @@
 
 import { useMemo, useEffect, useCallback } from "react";
 import "katex/dist/katex.min.css";
-import { useLanguage } from "@/lib/i18n";
+import { useLanguage } from "@/lib/i18n/chemistry";
 import dynamic from "next/dynamic";
 import ChamberLayout from "@/components/layout/ChamberLayout";
 

@@ -4,7 +4,7 @@ import { useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { clsx } from "clsx";
 import { useCoop } from "@/hooks/useCoop";
-import { useLanguage } from "@/lib/i18n";
+import { useLanguage } from "@/lib/i18n/runtime";
 import { CoopQuestState } from "@/lib/coop/coopService";
 import {
     Wifi,

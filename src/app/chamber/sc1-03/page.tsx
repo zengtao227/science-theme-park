@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback, useEffect, useMemo } from "react";
-import { useLanguage } from "@/lib/i18n";
+import { useLanguage } from "@/lib/i18n/chemistry";
 import { renderMixedText, KatexTextWrap } from "@/lib/latex-utils";
 import { InlineMath } from "react-katex";
 import dynamic from "next/dynamic";

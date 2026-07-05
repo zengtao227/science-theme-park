@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback, useMemo, useEffect } from "react";
-import { useLanguage, useNamespace } from "@/lib/i18n";
+import { useLanguage, useNamespace } from "@/lib/i18n/physics";
 import ChamberLayout from "@/components/layout/ChamberLayout";
 import OhmsLawVisualization from "@/components/chamber/sp2-02/OhmsLawVisualization";
 import { Difficulty, useQuestManager } from "@/hooks/useQuestManager";

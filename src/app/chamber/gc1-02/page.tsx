@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useCallback } from "react";
-import { useLanguage } from "@/lib/i18n";
+import { useLanguage } from "@/lib/i18n/chemistry";
 import ChamberLayout from "@/components/layout/ChamberLayout";
 import ElectrolysisCanvas from "@/components/chamber/gc1-02/ElectrolysisCanvas";
 import CorrosionCanvas from "@/components/chamber/gc1-02/CorrosionCanvas";

@@ -3,7 +3,7 @@
 import { useEffect, useCallback, useMemo, useState } from "react";
 import { BlockMath } from "react-katex";
 import "katex/dist/katex.min.css";
-import { useLanguage, useNamespace } from "@/lib/i18n";
+import { useLanguage, useNamespace } from "@/lib/i18n/math";
 import ChamberLayout from "@/components/layout/ChamberLayout";
 import { InequalityVisualization } from "@/components/chamber/sm2-09/InequalityVisualization";
 import { Difficulty, useQuestManager } from "@/hooks/useQuestManager";

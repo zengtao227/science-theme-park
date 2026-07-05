@@ -3,7 +3,7 @@
 
 import React, { useRef } from 'react';
 import { satisfiesInequality } from '@/lib/sm2-09-solvers';
-import { useLanguage } from '@/lib/i18n';
+import { useLanguage } from '@/lib/i18n/math';
 import { InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 

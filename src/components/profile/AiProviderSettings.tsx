@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useAppStore } from "@/lib/store";
-import { useLanguage } from "@/lib/i18n";
+import { useLanguage } from "@/lib/i18n/runtime";
 import { clsx } from "clsx";
 import { Settings, Key, Globe, Cpu } from "lucide-react";
 

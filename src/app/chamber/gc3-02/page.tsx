@@ -2,7 +2,7 @@
 
 import { useMemo, useEffect, useCallback } from "react";
 import dynamic from "next/dynamic";
-import { useLanguage } from "@/lib/i18n";
+import { useLanguage } from "@/lib/i18n/chemistry";
 import ChamberLayout from "@/components/layout/ChamberLayout";
 import "katex/dist/katex.min.css";
 import { Difficulty, useQuestManager } from "@/hooks/useQuestManager";

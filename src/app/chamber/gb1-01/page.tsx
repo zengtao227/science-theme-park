@@ -3,7 +3,7 @@
 import { useEffect, useCallback, useMemo, useState } from "react";
 import { BlockMath, InlineMath } from "react-katex";
 import "katex/dist/katex.min.css";
-import { useLanguage, TranslationKeys } from "@/lib/i18n";
+import { useLanguage, TranslationKeys } from "@/lib/i18n/biology";
 import ChamberLayout from "@/components/layout/ChamberLayout";
 import EvolutionCanvas from "@/components/chamber/gb1-01/EvolutionCanvas";
 import { Difficulty, Quest, useQuestManager } from "@/hooks/useQuestManager";

@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState, useCallback } from "react";
 import { InlineMath } from "react-katex";
 import "katex/dist/katex.min.css";
-import { useLanguage, TranslationKeys } from "@/lib/i18n";
+import { useLanguage, TranslationKeys } from "@/lib/i18n/math";
 import ChamberLayout from "@/components/layout/ChamberLayout";
 import ThalesTowerCanvas from "@/components/chamber/em1-01/ThalesTowerCanvas";
 import { Difficulty, useQuestManager } from "@/hooks/useQuestManager";

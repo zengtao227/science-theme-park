@@ -11,7 +11,7 @@ import ResizableLayout from "@/components/layout/ResizableLayout";
 import { useAppStore, type HistoryEntry } from "@/lib/store";
 import { Difficulty } from "@/hooks/useQuestManager";
 import type { FeedbackLevel, FeedbackContent, FeedbackPolicy } from "@/hooks/useQuestManager";
-import { translations as i18n, useLanguage } from "@/lib/i18n";
+import { translations as i18n, useLanguage } from "@/lib/i18n/runtime";
 import "katex/dist/katex.min.css";
 import { MODULE_DEPENDENCIES } from "@/lib/curriculum/dependencies";
 import { normalizeModuleCode } from "@/lib/moduleCode";

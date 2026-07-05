@@ -1,5 +1,5 @@
 import { Difficulty } from "@/hooks/useQuestManager";
-import { useLanguage } from "@/lib/i18n";
+import { useLanguage } from "@/lib/i18n/math";
 
 export type Stage = "UNIT_CIRCLE" | "PROJECTIONS" | "WAVES";
 

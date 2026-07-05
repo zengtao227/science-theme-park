@@ -3,7 +3,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { Interval } from '@/lib/sm2-09-types';
-import { useLanguage } from '@/lib/i18n';
+import { useLanguage } from '@/lib/i18n/math';
 
 interface NumberLineVisualizerProps {
     intervals: Interval | Interval[];

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useMemo } from "react";
-import { useLanguage, useNamespace } from "@/lib/i18n";
+import { useLanguage, useNamespace } from "@/lib/i18n/biology";
 import ChamberLayout from "@/components/layout/ChamberLayout";
 import AnimalVisualization from "@/components/chamber/sb1-05/AnimalVisualization";
 import { Difficulty, Quest, useQuestManager } from "@/hooks/useQuestManager";

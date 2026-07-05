@@ -5,7 +5,7 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { OrbitControls, Text, Line, Grid, Float, Billboard } from "@react-three/drei";
 import * as THREE from "three";
 import { normalizePlainMathNotation } from "@/lib/latex-utils";
-import { useLanguage } from "@/lib/i18n";
+import { useLanguage } from "@/lib/i18n/math";
 
 interface TriangleCanvasProps {
   a: number;

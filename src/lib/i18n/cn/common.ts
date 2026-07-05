@@ -5,6 +5,10 @@
  */
 
 export const cnCommon = {
+    quest: {
+        link_stable: "链接稳定",
+        prereq_required: "前置条件未完成"
+    },
     common: {
         history_title: "实验历史",
         history_toggle: "历史记录",

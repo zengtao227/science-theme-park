@@ -2,7 +2,7 @@
 
 import { useMemo, useEffect } from "react";
 import dynamic from "next/dynamic";
-import { useLanguage, useNamespace } from "@/lib/i18n";
+import { useLanguage, useNamespace } from "@/lib/i18n/chemistry";
 import ChamberLayout from "@/components/layout/ChamberLayout";
 import { InlineMath } from "react-katex";
 import "katex/dist/katex.min.css";

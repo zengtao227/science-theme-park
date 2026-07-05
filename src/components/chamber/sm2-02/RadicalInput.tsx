@@ -1,7 +1,7 @@
 "use client";
 
 import { InlineMath } from "react-katex";
-import { useLanguage } from "@/lib/i18n";
+import { useLanguage } from "@/lib/i18n/math";
 import "katex/dist/katex.min.css";
 
 export interface Radical {

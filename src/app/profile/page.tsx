@@ -4,7 +4,7 @@ import { useMemo } from "react";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { useAppStore } from "@/lib/store";
-import { useLanguage } from "@/lib/i18n";
+import { useLanguage } from "@/lib/i18n/runtime";
 import ScienceRadar from "@/components/ui/ScienceRadar";
 import StatsMatrix from "@/components/profile/StatsMatrix";
 import AiProviderSettings from "@/components/profile/AiProviderSettings";

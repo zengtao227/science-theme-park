@@ -1,7 +1,7 @@
 // SP2.01 Diagram Drawer Component (Simplified MVP)
 
 import React from "react";
-import { useLanguage } from "@/lib/i18n";
+import { useLanguage } from "@/lib/i18n/physics";
 import { SP201Quest } from "@/types/sp2-01-types";
 
 interface DiagramDrawerProps {

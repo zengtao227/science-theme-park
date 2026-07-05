@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { clsx } from "clsx";
-import { useLanguage } from "@/lib/i18n";
+import { useLanguage } from "@/lib/i18n/chemistry";
 
 export type Substance = "soda" | "salt" | "starch";
 export type Tool = "water" | "vinegar" | "fire" | "iodine";

@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Medal } from "lucide-react";
 import { useAppStore } from "@/lib/store";
-import { translations as i18n } from "@/lib/i18n";
+import { translations as i18n } from "@/lib/i18n/runtime";
 
 export default function NotificationToast() {
   const lastAchievement = useAppStore((s) => s.lastAchievement);

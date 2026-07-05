@@ -5,7 +5,7 @@ import "katex/dist/katex.min.css";
 import { clsx } from "clsx";
 import { useEffect, useState, useCallback, useMemo } from "react";
 
-import { useLanguage, useNamespace } from "@/lib/i18n";
+import { useLanguage, useNamespace } from "@/lib/i18n/math";
 import { useQuestManager, Difficulty, Quest } from "@/hooks/useQuestManager";
 import ChamberLayout from "@/components/layout/ChamberLayout";
 import PythagorasSimple2D from "@/components/chamber/sm2-02/PythagorasSimple2D";

@@ -5,7 +5,7 @@ import { InlineMath } from "react-katex";
 import "katex/dist/katex.min.css";
 import { renderMixedText } from "@/lib/latex-utils";
 
-import { useLanguage } from "@/lib/i18n";
+import { useLanguage } from "@/lib/i18n/chemistry";
 import { Difficulty, useQuestManager } from "@/hooks/useQuestManager";
 import ChamberLayout from "@/components/layout/ChamberLayout";
 import C101LabCanvas, { Substance, Tool } from "@/components/chamber/sc1-01/LabCanvas";

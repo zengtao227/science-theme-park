@@ -5,7 +5,7 @@ import "katex/dist/katex.min.css";
 import { clsx } from "clsx";
 import { useEffect, useCallback, useMemo } from "react";
 
-import { useLanguage, useNamespace } from "@/lib/i18n";
+import { useLanguage, useNamespace } from "@/lib/i18n/math";
 import { renderMixedText, KatexTextWrap } from "@/lib/latex-utils";
 import { useQuestManager, Difficulty } from "@/hooks/useQuestManager";
 import ChamberLayout from "@/components/layout/ChamberLayout";

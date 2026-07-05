@@ -1,6 +1,6 @@
 "use client";
 
-import { useLanguage, TranslationKeys } from "@/lib/i18n";
+import { useLanguage, TranslationKeys } from "@/lib/i18n/math";
 import ChamberLayout from "@/components/layout/ChamberLayout";
 import { useQuestManager, Difficulty } from "@/hooks/useQuestManager";
 import MatrixVisualization2D from "@/components/chamber/em2-01/MatrixVisualization2D";

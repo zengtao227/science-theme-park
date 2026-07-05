@@ -6,7 +6,7 @@
 'use client';
 
 import React, { Component, ReactNode } from 'react';
-import { translations } from '@/lib/i18n';
+import { translations } from '@/lib/i18n/biology';
 import { Language } from '@/lib/sb3-02/types';
 
 interface ErrorBoundaryProps {

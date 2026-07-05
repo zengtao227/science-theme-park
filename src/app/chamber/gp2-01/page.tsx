@@ -3,7 +3,7 @@
 import { useEffect, useCallback, useMemo } from "react";
 import { InlineMath } from "react-katex";
 import "katex/dist/katex.min.css";
-import { useLanguage, TranslationKeys } from "@/lib/i18n";
+import { useLanguage, TranslationKeys } from "@/lib/i18n/physics";
 import ChamberLayout from "@/components/layout/ChamberLayout";
 import GasLawsVisualization from "@/components/chamber/gp2-01/GasLawsVisualization";
 import { Difficulty, useQuestManager } from "@/hooks/useQuestManager";

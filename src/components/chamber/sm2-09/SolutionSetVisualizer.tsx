@@ -4,7 +4,7 @@
 import React from 'react';
 import { Interval, SolutionType } from '@/lib/sm2-09-types';
 import { NumberLineVisualizer } from './NumberLineVisualizer';
-import { useLanguage } from '@/lib/i18n';
+import { useLanguage } from '@/lib/i18n/math';
 
 interface SolutionSetVisualizerProps {
     intervals: Interval | Interval[];

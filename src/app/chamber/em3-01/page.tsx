@@ -2,7 +2,7 @@
 
 import { useCallback, useMemo } from "react";
 import ChamberLayout from "@/components/layout/ChamberLayout";
-import { useLanguage } from "@/lib/i18n";
+import { useLanguage } from "@/lib/i18n/math";
 import { useQuestManager } from "@/hooks/useQuestManager";
 import { buildOlympiadPool, OlympiadQuest } from "@/lib/ext/olympiad-data";
 import { InlineMath, BlockMath } from "react-katex";

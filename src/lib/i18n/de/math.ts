@@ -5,10 +5,6 @@
  */
 
 export const deMath = {
-    quest: {
-        link_stable: "VERBINDUNG_STABIL",
-        prereq_required: "VORAUSSETZUNG_ERFORDERLICH"
-    },
     em1_01: {
         back: "Zurück zum Nexus",
         title: "EM1.01 // THALES TOWER",
@@ -4078,92 +4074,6 @@ export const deMath = {
             b: "b",
             d: "d",
             val: "val"
-        }
-    },
-    gp3_03: {
-        labels: {
-            direction_effect: "Richtung/Effekt",
-            answer: "Antwort",
-            voltage: "Spannung (V)",
-            value: "Wert",
-            output_power: "Ausgangsleistung (W)"
-        },
-        expressions: {
-            lenz_law: "\\text{Lenz'sches Gesetz: Induzierte Wirkungen hemmen die Änderung}",
-            generator_principles: "\\text{Generatorprinzipien}"
-        }
-    },
-    gp2_02: {
-        labels: {
-            sign: "Vorzeichen",
-            factor: "Faktor",
-            type: "Typ",
-            yes_no: "Ja/Nein",
-            formula: "Formel",
-            reason: "Grund",
-            cv_r: "Cv/R",
-            unit: "Einheit",
-            limit: "Grenzwert",
-            corr: "Korrelation",
-            procs: "Prozesse",
-            label_type: "Typ",
-            label_yn: "J/N",
-            label_symbol: "Symbol",
-            label_ps: "P/S"
-        },
-    
-        placeholders: {
-            yes: "ja",
-            q: "q",
-            n: "n",
-            forces: "Kräfte",
-            p: "P",
-            w: "W",
-            joule: "Joule",
-            path: "Pfad",
-            nb: "nb",
-            v_70: "70",
-            v_50: "50",
-            minus: "-",
-            v_40: "40",
-            minus_100: "-100",
-            v_300: "300",
-            v_0: "0",
-            v_125: "125",
-            minus_200: "-200",
-            v_2_dot_5: "2.5",
-            v_1_dot_59: "1.59",
-            v_7483: "7483",
-            v_1247: "1247",
-            v_2: "2",
-            v_8314: "8314",
-            v_12471: "12471",
-            v_1250: "1250",
-            minus_2000: "-2000",
-            v_0_dot_5: "0.5",
-            v_1_dot_5: "1.5",
-            v_9: "9",
-            v_3: "3",
-            v_1_dot_67: "1.67",
-            v_200: "200",
-            v_500: "500",
-            v_400: "400",
-            minus_300: "-300",
-            plus: "+",
-            v_2494: "2494",
-            v_60: "60",
-            v_83_dot_1: "83.1",
-            v_75: "75"
-}
-    },
-    sc3_04: {
-        placeholders: {
-            ellipsis: "..."
-        },
-        hints: {
-            look_for_group: "\\text{Suche die charakteristische Gruppe in } {formula}",
-            characteristic_ending: "\\text{Charakteristische Endung: -oic acid, -al oder -one}",
-            hydrogen_bonding: "\\text{Berücksichtige das Wasserstoffbindungspotenzial.}"
         }
     },
     sm2_09: {

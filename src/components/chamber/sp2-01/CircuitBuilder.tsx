@@ -1,7 +1,7 @@
 // SP2.01 Circuit Builder Component (Simplified MVP)
 
 import React from "react";
-import { useLanguage } from "@/lib/i18n";
+import { useLanguage } from "@/lib/i18n/physics";
 import { SP201Quest } from "@/types/sp2-01-types";
 
 interface CircuitBuilderProps {

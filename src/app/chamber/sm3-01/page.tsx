@@ -6,7 +6,7 @@ import { clsx } from "clsx";
 import { useEffect, useCallback, useMemo } from "react";
 import { renderMixedText, KatexTextWrap } from "@/lib/latex-utils";
 
-import { useLanguage } from "@/lib/i18n";
+import { useLanguage } from "@/lib/i18n/math";
 import { useQuestManager, Difficulty, Quest } from "@/hooks/useQuestManager";
 import ChamberLayout from "@/components/layout/ChamberLayout";
 import S301QuadraticCanvas from "@/components/chamber/sm3-01/QuadraticCanvas";

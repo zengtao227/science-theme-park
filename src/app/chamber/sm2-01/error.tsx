@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { ArrowLeft, Home } from "lucide-react";
-import { useLanguage } from "@/lib/i18n";
+import { useLanguage } from "@/lib/i18n/math";
 
 export default function Error({
   error,

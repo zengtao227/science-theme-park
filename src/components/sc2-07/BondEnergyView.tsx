@@ -15,7 +15,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { useLanguage } from '@/lib/i18n';
+import { useLanguage } from '@/lib/i18n/chemistry';
 
 interface Bond {
   type: string; // e.g., "C-H", "C=O", "O-H"

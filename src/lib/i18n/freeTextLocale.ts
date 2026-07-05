@@ -1,4 +1,5 @@
-import { translations } from "@/lib/i18n";
+// runtime 而非完整 barrel：避免把全部学科数据静态拉进每个页面。
+import { translations, registryVersion } from "./runtime";
 
 type LangCode = "EN" | "CN" | "DE";
 
@@ -10,6 +11,9 @@ type LocaleMaps = {
 };
 
 const mapCache = new Map<LangCode, LocaleMaps>();
+// registry 是可变的(学科数据按需注册)。缓存建立后若有新学科注册,
+// 必须失效重建,否则跨学科导航后词表不含新学科内容。
+let cachedRegistryVersion = -1;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
     return typeof value === "object" && value !== null;
@@ -34,6 +38,10 @@ function collectPairs(enNode: unknown, localeNode: unknown, pairs: Array<[string
 }
 
 function buildLocaleMaps(locale: LangCode): LocaleMaps {
+    if (cachedRegistryVersion !== registryVersion) {
+        mapCache.clear();
+        cachedRegistryVersion = registryVersion;
+    }
     if (mapCache.has(locale)) {
         return mapCache.get(locale)!;
     }

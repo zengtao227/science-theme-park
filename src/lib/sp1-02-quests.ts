@@ -3,7 +3,7 @@
  * Total: 75 quests (20 BASIC, 25 CORE, 20 ADVANCED, 10 ELITE)
  */
 
-import { getTranslations } from "@/lib/i18n";
+import { getTranslations } from "@/lib/i18n/physics";
 import { SP102Quest, Difficulty, Stage } from "./sp1-02-types";
 
 type Translator = (path: string, params?: Record<string, string | number>) => string;

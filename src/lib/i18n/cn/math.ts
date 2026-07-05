@@ -5,10 +5,6 @@
  */
 
 export const cnMath = {
-    quest: {
-        link_stable: "链接稳定",
-        prereq_required: "前置条件未完成"
-    },
     em1_01: {
         back: "返回枢纽",
         title: "EM1.01 // THALES TOWER",
@@ -4096,92 +4092,6 @@ export const cnMath = {
             b: "b",
             d: "d",
             val: "val"
-        }
-    },
-    gp3_03: {
-        labels: {
-            direction_effect: "方向/效果",
-            answer: "答案",
-            voltage: "电压 (V)",
-            value: "数值",
-            output_power: "输出功率 (W)"
-        },
-        expressions: {
-            lenz_law: "\\text{楞次定律：感应效果阻碍变化}",
-            generator_principles: "\\text{发电机原理}"
-        }
-    },
-    gp2_02: {
-        labels: {
-            sign: "符号",
-            factor: "因子",
-            type: "类型",
-            yes_no: "是/否",
-            formula: "公式",
-            reason: "原因",
-            cv_r: "Cv/R",
-            unit: "单位",
-            limit: "极限",
-            corr: "相关性",
-            procs: "过程",
-            label_type: "类型",
-            label_yn: "是/否",
-            label_symbol: "符号",
-            label_ps: "P/S"
-        },
-    
-        placeholders: {
-            yes: "是",
-            q: "q",
-            n: "n",
-            forces: "力",
-            p: "P",
-            w: "W",
-            joule: "焦耳",
-            path: "路径",
-            nb: "nb",
-            v_70: "70",
-            v_50: "50",
-            minus: "-",
-            v_40: "40",
-            minus_100: "-100",
-            v_300: "300",
-            v_0: "0",
-            v_125: "125",
-            minus_200: "-200",
-            v_2_dot_5: "2.5",
-            v_1_dot_59: "1.59",
-            v_7483: "7483",
-            v_1247: "1247",
-            v_2: "2",
-            v_8314: "8314",
-            v_12471: "12471",
-            v_1250: "1250",
-            minus_2000: "-2000",
-            v_0_dot_5: "0.5",
-            v_1_dot_5: "1.5",
-            v_9: "9",
-            v_3: "3",
-            v_1_dot_67: "1.67",
-            v_200: "200",
-            v_500: "500",
-            v_400: "400",
-            minus_300: "-300",
-            plus: "+",
-            v_2494: "2494",
-            v_60: "60",
-            v_83_dot_1: "83.1",
-            v_75: "75"
-}
-    },
-    sc3_04: {
-        placeholders: {
-            ellipsis: "..."
-        },
-        hints: {
-            look_for_group: "\\text{在 {formula} 中寻找特征基团}",
-            characteristic_ending: "\\text{特征结尾：-oic acid、-al 或 -one}",
-            hydrogen_bonding: "\\text{考虑氢键的形成可能。}"
         }
     },
     sm2_09: {

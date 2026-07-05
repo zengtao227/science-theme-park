@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { useLanguage } from "@/lib/i18n";
+import { useLanguage } from "@/lib/i18n/biology";
 import ChamberLayout from "@/components/layout/ChamberLayout";
 import { MitosisStage } from "./stages/MitosisStage";
 import { MeiosisStage } from "./stages/MeiosisStage";

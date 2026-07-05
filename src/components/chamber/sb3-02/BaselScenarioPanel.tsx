@@ -7,7 +7,7 @@
 
 import React from 'react';
 import Image from 'next/image';
-import { useLanguage } from '@/lib/i18n';
+import { useLanguage } from '@/lib/i18n/biology';
 import { BaselScenario, Language } from '@/lib/sb3-02/types';
 
 interface BaselScenarioPanelProps {

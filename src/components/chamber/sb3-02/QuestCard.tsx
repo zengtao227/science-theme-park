@@ -13,7 +13,7 @@ import {
   type FeedbackLevel,
   type PlatformSolutionStep,
 } from '@/hooks/useQuestManager';
-import { useLanguage } from '@/lib/i18n';
+import { useLanguage } from '@/lib/i18n/biology';
 import { Quest, Language, Question } from '@/lib/sb3-02/types';
 import { LaTeXRenderer, LaTeXErrorBoundary } from './LaTeXRenderer';
 

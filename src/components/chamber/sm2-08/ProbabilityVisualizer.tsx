@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import { useLanguage } from "@/lib/i18n";
+import { useLanguage } from "@/lib/i18n/math";
 
 interface ProbabilityVisualizerProps {
   stage: string;

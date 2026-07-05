@@ -1,6 +1,6 @@
 "use client";
 
-import { useLanguage, useNamespace } from "@/lib/i18n";
+import { useLanguage, useNamespace } from "@/lib/i18n/math";
 import { Difficulty, useQuestManager } from "@/hooks/useQuestManager";
 import ChamberLayout from "@/components/layout/ChamberLayout";
 import { Stage, SM213Quest, buildStagePool } from "@/lib/sm2-13-quest-data";

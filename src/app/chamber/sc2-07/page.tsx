@@ -12,7 +12,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo } from 'react';
-import { useLanguage } from '@/lib/i18n';
+import { useLanguage } from '@/lib/i18n/chemistry';
 import { useQuestManager, Difficulty } from '@/hooks/useQuestManager';
 import ChamberLayout from '@/components/layout/ChamberLayout';
 import { SC207Quest, Stage } from '@/lib/sc2-07-types';

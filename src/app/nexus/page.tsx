@@ -4,7 +4,7 @@ import { useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { useAppStore } from "@/lib/store";
-import { useLanguage } from "@/lib/i18n";
+import { useLanguage } from "@/lib/i18n/runtime";
 import { ACHIEVEMENTS, computeStats, formatStudyTime } from "@/lib/achievements";
 import { getHistoryModuleTitle, getHistoryStageLabel } from "@/lib/historyDisplay";
 import { clsx } from "clsx";

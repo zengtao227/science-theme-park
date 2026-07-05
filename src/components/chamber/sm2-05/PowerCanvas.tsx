@@ -6,7 +6,7 @@ import { OrbitControls, Text, Center, PerspectiveCamera, Html } from "@react-thr
 import { InlineMath } from "react-katex";
 import "katex/dist/katex.min.css";
 import * as THREE from "three";
-import { useLanguage } from "@/lib/i18n";
+import { useLanguage } from "@/lib/i18n/math";
 
 export interface PowerVisual {
   mode: 'MULTIPLY' | 'DIVIDE' | 'POWER' | 'NEGATIVE' | 'SCIENTIFIC';
