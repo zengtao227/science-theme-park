@@ -1,6 +1,33 @@
 # Handoff — science-theme-park 全面代码审查改进计划
 
-## Completed
+## Completed（2026-07-05 性能审查批次）
+
+- ✅ 审查项1 — audit-rendering.sh 加 ripgrep 硬检查（此前静默假通过），本机已装 rg 15.1.0，commit `240130cb`
+- ✅ 审查项2 — i18n hooks memo 化（t 用 useCallback[currentLanguage]，useNamespace/useHomeLanguage 同步处理），修复了原失败的 translation-performance 测试，commit `240130cb`
+- ✅ 审查项6 — setNonce deps 修复 + 一次性脚本移出 lint（0 errors）+ 根目录杂物清理 + @next/bundle-analyzer（ANALYZE=true npm run build），commit `240130cb`
+- ✅ 审查项4 — 28 个页面 three.js canvas 改 next/dynamic({ssr:false})，每页首屏省约 880KB；含 gm2-02 相对路径漏网补漏，commit `2f35c2c7`
+- ✅ 审查项3 — i18n 按学科注册表拆分：新 runtime.ts（registry+hooks）+ 4 学科入口，147 处 import 重写，quest 命名空间 math→common，删除 math.ts 中 gp3_03/gp2_02/sc3_04 陈旧重复块（SSR worker 模块缓存下会导致顺序依赖崩溃），freeTextLocale 版本感知缓存。首屏 3636KB → 1565-1959KB（-46%~-57%），commit `ec11db55`
+
+### 关键经验
+- 构建验证不能用 `npm run build | tail`（管道吃掉退出码），要 `; echo EXIT=$?`
+- i18n 顶层命名空间审计用 node --experimental-strip-types 加载真对象看 Object.keys，正则解析不可靠
+- 新页面/组件必须 import 对应学科入口（@/lib/i18n/math 等）或 runtime（共享组件），禁止再 import @/lib/i18n 全量 barrel
+
+---
+
+## Next Steps（全部完成）
+
+- ✅ 审查项5 — ChamberLayout 拆分（1045行 → 798行）：PrintSystem（258行，next/dynamic ssr:false，portal注入header selector）+ HistoryContent（86行，owns expandedId，desktop drawer + mobile tab 共享）。打印/历史状态变化不再影响 children 重渲染。commit TBD。
+  - 实际行数 798（未达 500 目标）：print+history 两项批准范围内已尽力；进一步拆分 ActionPanel（~125行）需额外批准。
+
+## 遗留小项（非阻塞）
+- 11 个 tsc error 在测试文件（NODE_ENV 只读赋值、mock 类型），不影响构建
+- 525 个 lint warning（几乎全是未使用变量），建议分批清
+- three.js 仍有两份相同的 861KB lazy chunk（0e12d9b/9b24d0bc），懒加载后影响小；深究需 ANALYZE=true 看入口
+
+---
+
+## 更早批次记录
 
 - ✅ SSRF 修复：Codex 用白名单方案重写 `isAllowedBaseUrl()`（`normalizeBaseUrl` + `ALLOWED_BASE_URLS` Set + `redirect:'manual'` + 30s timeout），commit `640025b3`
 - ✅ AI 路由限速：在 `src/app/api/ai/feedback/route.ts` 加入内存限速器（20 req/min per IP），commit `08747709`
