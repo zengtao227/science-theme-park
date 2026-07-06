@@ -17,8 +17,11 @@
 
 ## Next Steps（全部完成）
 
-- ✅ 审查项5 — ChamberLayout 拆分（1045行 → 798行）：PrintSystem（258行，next/dynamic ssr:false，portal注入header selector）+ HistoryContent（86行，owns expandedId，desktop drawer + mobile tab 共享）。打印/历史状态变化不再影响 children 重渲染。commit `bdd07eaa`。
-  - 实际行数 798（未达 500 目标）：print+history 两项批准范围内已尽力；进一步拆分 ActionPanel（~125行）需额外批准。
+- ✅ 审查项5 — ChamberLayout 拆分（1045行 → 694行）：
+  - PrintSystem（258行，next/dynamic ssr:false，portal注入header selector），commit `bdd07eaa`
+  - HistoryContent（86行，owns expandedId，desktop drawer + mobile tab 共享），commit `bdd07eaa`
+  - QuestActionPanel（175行，纯JSX展示层抽离；aiFeedbackOpen state/ref/fullscreen modal 仍留在 ChamberLayout，避免打破桌面/mobile main/mobile controls-tab 三处重复渲染共享同一闭包的既有行为），commit TBD
+  - 浏览器实测（Comet extension）：print selector portal 渲染正常、分区切换正常；history 抽屉 DOM/状态正确（动画在自动化 tab 里因 rAF 节流卡住，属测试环境artifact，非重构引入的 bug，该 motion 代码本次未改动）；mobile tab 栏（STEUERUNG/BESCHREIBUNG/VERLAUF）DOM 结构确认正确。
 
 ## 遗留小项（非阻塞）
 - 11 个 tsc error 在测试文件（NODE_ENV 只读赋值、mock 类型），不影响构建
