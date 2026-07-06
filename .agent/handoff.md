@@ -17,7 +17,7 @@
 
 ## Next Steps（全部完成）
 
-- ✅ 审查项5 — ChamberLayout 拆分（1045行 → 798行）：PrintSystem（258行，next/dynamic ssr:false，portal注入header selector）+ HistoryContent（86行，owns expandedId，desktop drawer + mobile tab 共享）。打印/历史状态变化不再影响 children 重渲染。commit TBD。
+- ✅ 审查项5 — ChamberLayout 拆分（1045行 → 798行）：PrintSystem（258行，next/dynamic ssr:false，portal注入header selector）+ HistoryContent（86行，owns expandedId，desktop drawer + mobile tab 共享）。打印/历史状态变化不再影响 children 重渲染。commit `bdd07eaa`。
   - 实际行数 798（未达 500 目标）：print+history 两项批准范围内已尽力；进一步拆分 ActionPanel（~125行）需额外批准。
 
 ## 遗留小项（非阻塞）
