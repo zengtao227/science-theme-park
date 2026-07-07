@@ -388,7 +388,7 @@ export default function ChamberLayout({
                     <div className="w-px h-4 bg-white/60 hidden md:block" />
 
                     <div className="flex items-center gap-2 no-print">
-                        {(['DE', 'EN', 'CN'] as const).map((lang) => (
+                        {(['EN', 'DE', 'CN'] as const).map((lang) => (
                             <button
                                 key={lang}
                                 onClick={() => setLanguage(lang)}

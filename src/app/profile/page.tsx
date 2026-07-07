@@ -14,7 +14,7 @@ import { getHistoryModuleTitle, getHistoryStageLabel } from "@/lib/historyDispla
 export default function ProfilePage() {
   const history = useAppStore((s) => s.history);
   const { t, currentLanguage, setLanguage } = useLanguage();
-  const languages = ['DE', 'EN', 'CN'] as const;
+  const languages = ['EN', 'DE', 'CN'] as const;
   const languageLabel: Record<(typeof languages)[number], string> = {
     DE: '🇩🇪 DE',
     EN: '🇬🇧 EN',

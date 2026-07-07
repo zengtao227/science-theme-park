@@ -118,7 +118,7 @@ type ProviderAttempt = {
     apiKey: string;
     baseUrl: string;
     model: string;
-    label: 'default' | 'custom-fallback' | 'custom';
+    label: 'default' | 'default-gemini' | 'custom-fallback' | 'custom';
 };
 
 type FeedbackLanguage = 'EN' | 'CN' | 'DE';
@@ -288,8 +288,9 @@ export async function POST(req: Request) {
         }
 
         // WHY: only guard when a server key is actually set; BYOK-only deployments
-        // (no NVIDIA_API_KEY) don't use shared rate limiting and must not 503.
-        if (mode !== 'CUSTOM_ONLY' && process.env.NVIDIA_API_KEY && !isRateLimitReady()) {
+        // (no server-side provider keys) don't use shared rate limiting and must not 503.
+        const hasServerKey = Boolean(process.env.NVIDIA_API_KEY || process.env.GEMINI_API_KEY);
+        if (mode !== 'CUSTOM_ONLY' && hasServerKey && !isRateLimitReady()) {
             return NextResponse.json(
                 { error: 'Server-key rate limiting not configured. Set KV_REST_API_URL + KV_REST_API_TOKEN, or set ALLOW_MEMORY_AI_RATE_LIMIT=1 to accept per-instance limiting. See docs/ai-feedback-env.md.' },
                 { status: 503 }
@@ -336,6 +337,9 @@ export async function POST(req: Request) {
         const defaultApiKey = process.env.NVIDIA_API_KEY;
         const defaultBaseUrl = 'https://integrate.api.nvidia.com/v1';
         const defaultModel = 'meta/llama-3.1-8b-instruct';
+        const geminiApiKey = process.env.GEMINI_API_KEY;
+        const geminiBaseUrl = 'https://generativelanguage.googleapis.com/v1beta/openai';
+        const geminiModel = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
 
         const attempts: ProviderAttempt[] = [];
 
@@ -349,6 +353,17 @@ export async function POST(req: Request) {
                 });
             }
         } else {
+            // WHY this order: a user-supplied key is tried first so personal quota
+            // is preferred over the shared free server keys; NVIDIA is the primary
+            // server default and Gemini the server-side fallback.
+            if (mode === 'DEFAULT_WITH_FALLBACK' && fallbackApiKey && fallbackBaseUrl && fallbackModelName) {
+                attempts.push({
+                    apiKey: fallbackApiKey,
+                    baseUrl: fallbackBaseUrl,
+                    model: fallbackModelName,
+                    label: 'custom-fallback',
+                });
+            }
             if (defaultApiKey) {
                 attempts.push({
                     apiKey: defaultApiKey,
@@ -357,12 +372,12 @@ export async function POST(req: Request) {
                     label: 'default',
                 });
             }
-            if (mode === 'DEFAULT_WITH_FALLBACK' && fallbackApiKey && fallbackBaseUrl && fallbackModelName) {
+            if (geminiApiKey) {
                 attempts.push({
-                    apiKey: fallbackApiKey,
-                    baseUrl: fallbackBaseUrl,
-                    model: fallbackModelName,
-                    label: 'custom-fallback',
+                    apiKey: geminiApiKey,
+                    baseUrl: geminiBaseUrl,
+                    model: geminiModel,
+                    label: 'default-gemini',
                 });
             }
         }

@@ -57,6 +57,8 @@ describe("AI feedback route security boundaries", () => {
         delete process.env.UPSTASH_REDIS_REST_URL;
         delete process.env.UPSTASH_REDIS_REST_TOKEN;
         delete process.env.AI_ALLOWED_ORIGINS;
+        delete process.env.GEMINI_API_KEY;
+        delete process.env.GEMINI_MODEL;
     });
 
     afterAll(() => {
@@ -180,6 +182,59 @@ describe("AI feedback route security boundaries", () => {
         }));
 
         expect(response.status).toBe(401);
+    });
+
+    it("tries the user-supplied fallback key before the server default key", async () => {
+        mockProviderFetch();
+
+        const response = await POST(makeRequest({
+            "x-ai-mode": "DEFAULT_WITH_FALLBACK",
+            "x-fallback-api-key": "user-own-key",
+            "x-fallback-base-url": "https://api.openai.com/v1",
+            "x-fallback-model-name": "gpt-4o",
+            "x-forwarded-for": "203.0.113.70",
+        }));
+
+        expect(response.status).toBe(200);
+        expect((await response.json()).provider).toBe("custom-fallback");
+    });
+
+    it("uses the Gemini server fallback when no NVIDIA key is configured", async () => {
+        const fetchMock = mockProviderFetch();
+        delete process.env.NVIDIA_API_KEY;
+        process.env.GEMINI_API_KEY = "gemini-server-key";
+
+        const response = await POST(makeRequest({
+            "x-ai-mode": "DEFAULT_ONLY",
+            "x-forwarded-for": "203.0.113.71",
+        }));
+
+        expect(response.status).toBe(200);
+        expect((await response.json()).provider).toBe("default-gemini");
+        const providerCall = fetchMock.mock.calls.find(([input]) => String(input).includes("/chat/completions"));
+        expect(String(providerCall?.[0])).toContain("generativelanguage.googleapis.com");
+    });
+
+    it("fails over from NVIDIA to Gemini when the NVIDIA call errors", async () => {
+        process.env.GEMINI_API_KEY = "gemini-server-key";
+        jest.spyOn(global, "fetch").mockImplementation(async (input: RequestInfo | URL) => {
+            const url = String(input);
+            if (url.includes("integrate.api.nvidia.com")) {
+                return new Response("upstream error", { status: 500 });
+            }
+            return new Response(JSON.stringify({ choices: [{ message: { content: "ok" } }] }), {
+                status: 200,
+                headers: { "content-type": "application/json" },
+            });
+        });
+
+        const response = await POST(makeRequest({
+            "x-ai-mode": "DEFAULT_ONLY",
+            "x-forwarded-for": "203.0.113.72",
+        }));
+
+        expect(response.status).toBe(200);
+        expect((await response.json()).provider).toBe("default-gemini");
     });
 
     it("does not 503 DEFAULT_WITH_FALLBACK in production without server key when user fallback key is provided", async () => {

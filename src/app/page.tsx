@@ -18,7 +18,7 @@ import "@/lib/i18n/i18n-guard";
 export default function Home() {
   const { hasAcceptedProtocol, currentLanguage, setLanguage, getModuleProgress, getSectorProgress, history, currentUser } = useAppStore();
   const { t } = useHomeLanguage();
-  const languages = ['DE', 'EN', 'CN'] as const;
+  const languages = ['EN', 'DE', 'CN'] as const;
   const languageLabel: Record<(typeof languages)[number], string> = {
     DE: '🇩🇪 DE',
     EN: '🇬🇧 EN',
@@ -244,8 +244,8 @@ export default function Home() {
   if (!homeLanguageSelected) {
     const langOptions = [
       { lang: 'EN' as const, label: 'English', flag: '🇬🇧' },
-      { lang: 'CN' as const, label: '中文', flag: '🇨🇳' },
       { lang: 'DE' as const, label: 'Deutsch', flag: '🇩🇪' },
+      { lang: 'CN' as const, label: '中文', flag: '🇨🇳' },
     ];
     return (
       <main className="h-screen bg-black text-white flex items-center justify-center">

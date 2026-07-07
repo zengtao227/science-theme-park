@@ -15,7 +15,7 @@ description: Call NVIDIA AI models for complex reasoning, translation, or creati
 ### 方法 1: 使用 curl 直接调用 (最稳健)
 ```bash
 curl -s -X POST "https://integrate.api.nvidia.com/v1/chat/completions" \
-  -H "Authorization: Bearer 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" \
+  -H "Authorization: Bearer $NVIDIA_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "z-ai/glm5",
@@ -38,7 +38,7 @@ curl -s -X POST "https://integrate.api.nvidia.com/v1/chat/completions" \
 | `llama-70b` | `meta/llama-3.3-70b-instruct` | Meta 最新 3.3 版本 |
 
 ## API 配置信息
-- **API Key**: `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`
+- **API Key**: 从环境变量 `NVIDIA_API_KEY` 读取（勿写入任何 git 跟踪文件；2026-07-07 曾在此文件泄漏过一枚 key，已作废轮换）
 - **Base URL**: `https://integrate.api.nvidia.com/v1`
 - **状态**: ✅ 已验证可用 (2026-02-19)
 

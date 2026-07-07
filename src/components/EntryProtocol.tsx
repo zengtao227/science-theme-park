@@ -44,7 +44,7 @@ export default function EntryProtocol() {
     return (
         <div className="fixed inset-0 bg-black flex flex-col items-center justify-center font-mono text-green-500 p-8 z-50 select-none">
             <div className="absolute top-8 right-8 flex gap-4 text-xs">
-                {(['DE', 'EN', 'CN'] as const).map((lang) => (
+                {(['EN', 'DE', 'CN'] as const).map((lang) => (
                     <button
                         key={lang}
                         onClick={() => setLanguage(lang)}
