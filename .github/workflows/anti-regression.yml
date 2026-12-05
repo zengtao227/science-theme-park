@@ -76,3 +76,20 @@ jobs:
 
       - name: Check bundle size against baseline
         run: node scripts/bundle-check.mjs
+
+  # ── Job 3: Unit tests (run here so they never need the owner's Mac) ─────────
+  unit-tests:
+    name: Jest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run Jest
+        run: npx jest --ci
