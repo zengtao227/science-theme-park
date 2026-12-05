@@ -1,13 +1,11 @@
 #!/usr/bin/env sh
 # .husky/pre-commit
-# Pre-commit hook — runs both existing auto-fixer and new anti-regression gate.
+# Pre-commit hook — fast anti-regression gate on staged files only.
 #
 # Activate: git config core.hooksPath .husky
 # Bypass locked-file check (with approval): LOCK_OVERRIDE=1 git commit
 
-# The full `npm run build` (hooks/auto-fixer.py --check) no longer runs here: it exhausted the
-# owner's Mac on every commit. GitHub Actions builds every push and Vercel keeps the last good
-# deployment if a build fails. Run `python3 hooks/auto-fixer.py --check` by hand if needed.
+# The full build + Jest gate runs in .husky/pre-push (once per push), not on every commit.
 
 # Run anti-regression gate (staged files only, fast)
 node scripts/gates/precommit.mjs

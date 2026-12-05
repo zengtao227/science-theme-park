@@ -1,0 +1,8 @@
+#!/usr/bin/env sh
+# .husky/pre-push — full local gate before anything leaves this Mac:
+# production build (with the existing auto-fixer) and the Jest suite.
+# Runs once per push (~30 s, ~1 GB peak) instead of on every commit.
+
+python3 hooks/auto-fixer.py --check || { echo "❌ Build failed — not pushing."; exit 1; }
+npx jest --ci --silent || { echo "❌ Jest failed — not pushing."; exit 1; }
+exit 0
