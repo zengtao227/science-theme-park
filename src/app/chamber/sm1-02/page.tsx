@@ -363,7 +363,7 @@ export default function SM102Page() {
                                     onChange={(e) => setInputs((v) => ({ ...v, [slot.id]: e.target.value }))}
                                     placeholder={slot.placeholder}
                                     className="w-48 bg-black/60 border-2 border-white/10 p-4 text-center outline-none focus:border-neon-purple text-white font-black text-3xl rounded-2xl transition-all focus:shadow-[0_0_30px_rgba(168,85,247,0.2)]"
-                                    onKeyDown={(e) => e.key === "Enter" && verify()}
+                                    onKeyDown={(e) => e.key === "Enter" && !e.nativeEvent.isComposing && e.keyCode !== 229 && verify()}
                                 />
                             </div>
                         ))}

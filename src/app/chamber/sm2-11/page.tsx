@@ -303,7 +303,7 @@ export default function SM211Page() {
                           value={inputs[slot.id] || ""}
                           onChange={(e) => setInputs({ ...inputs, [slot.id]: e.target.value })}
                           onKeyDown={(e) => {
-                            if (e.key === 'Enter') verify();
+                            if (e.key === 'Enter' && !e.nativeEvent.isComposing && e.keyCode !== 229) verify();
                           }}
                         />
                         <div className="absolute inset-x-0 bottom-0 h-1 bg-neon-cyan/0 group-focus-within:bg-neon-cyan/20 transition-all blur-sm" />

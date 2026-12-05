@@ -431,7 +431,7 @@ export default function SB201TissuesPage() {
                                                     value={inputs[slot.id] || ""}
                                                     onChange={(e) => setInputs({ ...inputs, [slot.id]: e.target.value })}
                                                     onKeyDown={(e) => {
-                                                        if (e.key === 'Enter') verify();
+                                                        if (e.key === 'Enter' && !e.nativeEvent.isComposing && e.keyCode !== 229) verify();
                                                     }}
                                                 />
                                                 <motion.div

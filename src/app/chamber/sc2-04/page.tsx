@@ -193,7 +193,7 @@ export default function SC204Page() {
                   placeholder={slot.placeholder}
                   className="px-3 py-2 bg-gray-800 border border-gray-600 rounded text-white"
                   disabled={lastCheck?.ok}
-                  onKeyDown={(e) => { if (e.key === 'Enter') verify(); }}
+                  onKeyDown={(e) => { if (e.key === 'Enter' && !e.nativeEvent.isComposing && e.keyCode !== 229) verify(); }}
                 />
               </div>
             ))}

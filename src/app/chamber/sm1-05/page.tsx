@@ -552,7 +552,7 @@ export default function SM105Page() {
                                             onChange={(e) => setInputs((prev) => ({ ...prev, [slot.id]: e.target.value }))}
                                             className="w-full bg-black border-2 border-white/10 group-focus-within:border-neon-cyan p-5 text-center outline-none transition-all font-black text-3xl text-white rounded-2xl shadow-2xl placeholder:text-white/35"
                                             placeholder={slot.placeholder}
-                                            onKeyDown={(e) => e.key === "Enter" && verify()}
+                                            onKeyDown={(e) => e.key === "Enter" && !e.nativeEvent.isComposing && e.keyCode !== 229 && verify()}
                                         />
                                         <div className="absolute inset-x-0 bottom-0 h-1 bg-neon-cyan/0 group-focus-within:bg-neon-cyan/40 transition-all blur-sm" />
                                     </div>

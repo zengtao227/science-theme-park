@@ -301,7 +301,7 @@ export default function GB302Immunology() {
                                                     placeholder={slot.placeholder}
                                                     className="w-full bg-white/5 border-2 border-white/10 rounded-xl px-6 py-4 text-white placeholder:text-white/20 focus:outline-none focus:border-cyan-500/50 transition-all font-mono"
                                                     onChange={(e) => setInputs({ ...inputs, [slot.id]: e.target.value })}
-                                                    onKeyDown={(e) => e.key === "Enter" && verify()}
+                                                    onKeyDown={(e) => e.key === "Enter" && !e.nativeEvent.isComposing && e.keyCode !== 229 && verify()}
                                                 />
                                             </div>
                                         ))}
